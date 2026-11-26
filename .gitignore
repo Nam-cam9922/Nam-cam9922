@@ -8,3 +8,4 @@ data/
 *.db-journal
 debug_screenshots/
 .pytest_cache/
+debug/

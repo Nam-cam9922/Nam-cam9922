@@ -107,8 +107,25 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install -r requirements.txt
 playwright install --with-deps chromium                # Windows/macOS: playwright install chromium
 cp .env.example .env                                   # rồi điền APP_ID, SECRET_KEY, OA_ACCESS_TOKEN, OA_REFRESH_TOKEN
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# B1: Thử tra cứu 1 tờ khai (không cần Zalo) để chắc chắn Playwright đọc được trang Hải quan
+python scripts/check_once.py 0314883211 108854042030 06B1 26/11/2026          # thêm --show để xem trình duyệt
+
+# B2: Chạy bot (dùng run.py thay vì uvicorn, nhất là trên Windows)
+python run.py
 ```
+
+### Sửa lỗi thường gặp
+
+| Lỗi | Nguyên nhân / Cách sửa |
+|---|---|
+| `Executable doesn't exist ... Please run playwright install` | Chưa tải Chromium. Chạy `playwright install chromium` (Linux: `playwright install --with-deps chromium`) |
+| `NotImplementedError` khi mở trình duyệt (Windows) | uvicorn dùng sai event loop. Chạy bằng `python run.py`, không dùng `uvicorn --reload` |
+| `ERR_CONNECTION_RESET` / `502` / `Hết thời gian chờ` | Trang Hải quan chặn IP nước ngoài hoặc đang chậm. Chạy bot trên máy/VPS **tại Việt Nam**, hoặc tăng `CHECK_TIMEOUT_SECONDS` |
+| `Không tìm thấy đủ ô nhập` / `Không tìm thấy nút 'Lấy thông tin'` / kết quả `UNKNOWN` | Bot không nhận ra form. Chạy `scripts/check_once.py`, mở `debug/inputs.txt` để lấy id thật, rồi đặt `SELECTOR_*` trong `.env` |
+| `Zalo error -216` | Access token sai hoặc hết hạn. Bot tự refresh, nếu vẫn lỗi thì lấy lại token (Bước 3) |
+| `Zalo error -14002 Invalid app id` / `-14014 Invalid refresh token` | Sai `APP_ID`/`SECRET_KEY`, hoặc refresh token đã bị dùng. Lấy lại token (Bước 3) và **xóa** file `data/bot.db` để bot nạp token mới từ `.env` |
+| `ModuleNotFoundError: app` | Phải chạy lệnh từ thư mục gốc của project (thư mục chứa `run.py`) |
 
 Chạy test: `pip install -r requirements-dev.txt && pytest -q`
 
