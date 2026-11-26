@@ -1,0 +1,27 @@
+# Render Blueprint. LƯU Ý: gói Free sẽ "ngủ" sau 15 phút không có request
+# -> scheduler dừng. Xem README mục Deploy trước khi dùng.
+services:
+  - type: web
+    name: zalo-customs-bot
+    runtime: docker
+    plan: starter          # đổi thành "free" nếu chấp nhận hạn chế ở README
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ID
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: OA_ACCESS_TOKEN
+        sync: false
+      - key: OA_REFRESH_TOKEN
+        sync: false
+      - key: ZALO_WEBHOOK_SECRET
+        sync: false
+      - key: ZALO_SITE_VERIFICATION
+        sync: false
+      - key: DB_PATH
+        value: /data/bot.db
+    disk:                  # disk chỉ có ở gói trả phí
+      name: data
+      mountPath: /data
+      sizeGB: 1

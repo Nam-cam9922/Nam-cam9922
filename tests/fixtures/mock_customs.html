@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Lấy thông tin mã vạch container</title></head>
+<body>
+<!-- Mô phỏng layout bảng của Oracle ADF Faces -->
+<table>
+  <tr><td><label for="pt1:it1::content">Mã doanh nghiệp</label></td><td><input id="pt1:it1::content" type="text"></td></tr>
+  <tr><td>Số tờ khai</td><td><input id="pt1:it2::content" type="text"></td></tr>
+  <tr><td>Mã Hải quan</td><td><input id="pt1:it3::content" type="text"></td></tr>
+  <tr><td>Ngày tờ khai</td><td><input id="pt1:id1::content" type="text" placeholder="dd/mm/yyyy"></td></tr>
+</table>
+<a id="pt1:cb1" class="xfe" role="button" href="#" onclick="go();return false;">Lấy thông tin</a>
+<div id="result"></div>
+<script>
+function go() {
+  const v = id => document.getElementById(id).value;
+  setTimeout(() => {   // giả lập AJAX/PPR
+    const r = document.getElementById('result');
+    if (v('pt1:it1::content') !== '0314883211' || v('pt1:id1::content') !== '26/11/2026' || v('pt1:it3::content') !== '06B1') {
+      r.innerText = 'Không tìm thấy thông tin tờ khai';
+    } else if (v('pt1:it2::content') === '108854042030') {
+      r.innerHTML = '<h3>BẢNG KÊ CONTAINER ĐỦ ĐIỀU KIỆN QUA KHU VỰC GIÁM SÁT</h3>' +
+        '<table><tr><td>Số hiệu container</td></tr><tr><td>TGHU1234567</td></tr></table>' +
+        '<button>In trang</button>';
+    } else {
+      r.innerText = 'Tờ khai chưa đủ điều kiện qua khu vực giám sát';
+    }
+  }, 800);
+}
+</script>
+</body></html>
